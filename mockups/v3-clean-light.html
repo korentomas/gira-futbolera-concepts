@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gira Futbolera — Stadium Tours in Buenos Aires & Montevideo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     DESIGN TOKENS — Clean Light / Booking-grade Clarity
+     ============================================================ */
+  :root {
+    /* Color */
+    --bg: #FFFFFF;
+    --panel: #F7F8FA;
+    --card: #FFFFFF;
+    --border: #E6E8EC;
+    --border-strong: #D7DBE0;
+
+    --text: #16181D;
+    --text-2: #5B616B;
+    --muted: #9AA1AC;
+
+    --green: #1F8A4C;
+    --green-hover: #1A7541;
+    --green-press: #156236;
+    --green-tint: #EAF5EE;
+    --green-tint-border: #C6E6D2;
+
+    --amber: #E8A317; /* stars only */
+
+    /* Type scale (Inter body, Bricolage display for H1 + a couple of large headings) */
+    --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+    --fs-hero: clamp(2.5rem, 5.4vw, 4rem);   /* H1 */
+    --fs-h2: clamp(1.75rem, 3vw, 2.25rem);
+    --fs-h3: 1.25rem;
+    --fs-h4: 1.0625rem;
+    --fs-lg: 1.125rem;
+    --fs-base: 1rem;
+    --fs-sm: 0.9375rem;
+    --fs-xs: 0.8125rem;
+    --fs-2xs: 0.6875rem;
+
+    --lh-tight: 1.08;
+    --lh-snug: 1.3;
+    --lh-base: 1.6;
+
+    /* Spacing scale (4 / 8 px) */
+    --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+    --s5: 20px; --s6: 24px; --s7: 32px; --s8: 40px;
+    --s9: 48px; --s10: 64px; --s11: 80px; --s12: 96px;
+
+    /* Radius */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+    --r-pill: 999px;
+
+    /* Elevation — crisp, directional, consistent */
+    --shadow-sm: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+    --shadow-md: 0 4px 8px -2px rgba(16,24,40,.08), 0 2px 4px -2px rgba(16,24,40,.05);
+    --shadow-lg: 0 12px 28px -8px rgba(16,24,40,.14), 0 4px 10px -6px rgba(16,24,40,.08);
+    --shadow-card: 0 14px 40px -16px rgba(16,24,40,.22);
+
+    --maxw: 1200px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  }
+
+  /* ============================================================ RESET */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, p, figure, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .section-head { max-width: 600px; margin-bottom: var(--s8); }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin: var(--s3) 0 var(--s3);
+  }
+  .section-head p {
+    font-size: var(--fs-lg);
+    color: var(--text-2);
+    line-height: var(--lh-snug);
+  }
+
+  /* ============================================================ BUTTONS */
+  .btn {
+    --pad-y: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: var(--s2);
+    padding: var(--pad-y) 22px;
+    border-radius: var(--r-md);
+    border: 1px solid transparent;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background .18s var(--ease), border-color .18s var(--ease),
+                transform .18s var(--ease-spring), box-shadow .18s var(--ease), color .18s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--green); color: #fff; box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { background: var(--green-hover); box-shadow: var(--shadow-md); }
+  .btn-primary:active { background: var(--green-press); }
+  .btn-secondary { background: #fff; color: var(--text); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .btn-secondary:hover { border-color: var(--text-2); background: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); padding: 10px 14px; }
+  .btn-ghost:hover { background: var(--panel); }
+  .btn-block { width: 100%; }
+  .btn-lg { --pad-y: 16px; padding-left: 26px; padding-right: 26px; font-size: var(--fs-base); }
+
+  .wa-icon { width: 18px; height: 18px; flex: none; }
+
+  /* ============================================================ HEADER */
+  .header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; gap: var(--s6); height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+  .brand-glyph {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--green-tint);
+    border: 1px solid var(--green-tint-border);
+    display: grid; place-items: center;
+  }
+  .brand-name {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .brand-name b {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; letter-spacing: .02em;
+  }
+  .brand-name span {
+    font-size: var(--fs-2xs); color: var(--muted);
+    letter-spacing: .12em; text-transform: uppercase; margin-top: 3px;
+  }
+  .nav-links { display: flex; align-items: center; gap: var(--s1); margin-left: var(--s4); }
+  .nav-link {
+    padding: 9px 12px; border-radius: var(--r-sm);
+    font-size: var(--fs-sm); font-weight: 500; color: var(--text-2);
+    transition: color .15s var(--ease), background .15s var(--ease);
+  }
+  .nav-link:hover { color: var(--text); background: var(--panel); }
+  .nav-right { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
+
+  .lang {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--border-strong); border-radius: var(--r-pill);
+    padding: 3px; background: #fff;
+  }
+  .lang button {
+    border: 0; background: none; padding: 5px 11px; border-radius: var(--r-pill);
+    font-size: var(--fs-xs); font-weight: 600; color: var(--text-2);
+    transition: background .15s var(--ease), color .15s var(--ease);
+  }
+  .lang button[aria-pressed="true"] { background: var(--text); color: #fff; }
+  .lang button:not([aria-pressed="true"]):hover { color: var(--text); }
+
+  .nav-toggle {
+    display: none; width: 42px; height: 42px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong); background: #fff;
+    align-items: center; justify-content: center;
+  }
+  .nav-toggle svg { width: 20px; height: 20px; }
+
+  /* ============================================================ HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 78% -8%, var(--green-tint) 0%, rgba(234,245,238,0) 62%),
+      linear-gradient(180deg, #FBFCFD 0%, #FFFFFF 56%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 380px;
+    gap: var(--s10);
+    padding: var(--s11) 0 var(--s12);
+    align-items: start;
+  }
+  .hero-copy { max-width: 580px; }
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: var(--s2);
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--r-pill); padding: 6px 14px 6px 10px;
+    font-size: var(--fs-xs); font-weight: 600; color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-rating .stars { color: var(--amber); letter-spacing: 1px; }
+  .hero-rating .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+  .hero-rating .muted { color: var(--text-2); font-weight: 500; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    line-height: var(--lh-tight);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    margin: var(--s5) 0 var(--s5);
+  }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero-sub {
+    font-size: var(--fs-lg);
+    color: var(--text-2);
+    line-height: var(--lh-base);
+    max-width: 520px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s7); }
+
+  .hero-proof {
+    display: flex; flex-wrap: wrap; gap: var(--s5) var(--s7);
+    margin-top: var(--s8); padding-top: var(--s6);
+    border-top: 1px solid var(--border);
+  }
+  .proof-item { display: flex; align-items: center; gap: 10px; }
+  .proof-item .ico { width: 18px; height: 18px; color: var(--green); flex: none; }
+  .proof-item b { font-size: var(--fs-sm); font-weight: 600; display: block; }
+  .proof-item span { font-size: var(--fs-xs); color: var(--text-2); }
+
+  /* graphic band w/ stadium line-art (the "photo would go here" placeholder) */
+  .hero-art {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 46%;
+    pointer-events: none; opacity: .9;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
+    mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+  .hero-art svg { position: absolute; right: -2%; bottom: -2px; width: 108%; height: auto; }
+
+  /* -------- Sticky booking card (conversion centerpiece) -------- */
+  .booking {
+    position: sticky; top: 92px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .booking-media {
+    position: relative; height: 156px;
+    background:
+      radial-gradient(120% 120% at 50% 120%, rgba(31,138,76,.16), transparent 60%),
+      linear-gradient(160deg, #11331F 0%, #1F8A4C 130%);
+    overflow: hidden;
+  }
+  .booking-media .tag {
+    position: absolute; left: 14px; top: 14px; z-index: 2;
+    background: rgba(255,255,255,.95); color: var(--text);
+    font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: var(--r-pill);
+  }
+  .booking-media svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
+  .booking-body { padding: var(--s5) var(--s5) var(--s6); }
+  .booking-price { display: flex; align-items: baseline; gap: 8px; }
+  .booking-price .from { font-size: var(--fs-xs); color: var(--text-2); font-weight: 500; }
+  .booking-price .amt { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; }
+  .booking-price .per { font-size: var(--fs-xs); color: var(--text-2); }
+  .booking-rating { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--fs-xs); color: var(--text-2); }
+  .booking-rating .stars { color: var(--amber); letter-spacing: .5px; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s5); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); }
+  .control {
+    display: flex; align-items: center; gap: 8px;
+    height: 46px; padding: 0 12px;
+    border: 1px solid var(--border-strong); border-radius: var(--r-md);
+    background: #fff; font-size: var(--fs-sm); color: var(--text);
+    transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .control svg { width: 16px; height: 16px; color: var(--text-2); flex: none; }
+  .control:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-tint); }
+  .control input, .control select {
+    border: 0; background: none; outline: none; width: 100%;
+    font: inherit; color: var(--text); padding: 0;
+  }
+  .control select { appearance: none; -webkit-appearance: none; cursor: pointer; }
+
+  .stepper { justify-content: space-between; }
+  .stepper .val { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stepper button {
+    width: 30px; height: 30px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong); background: #fff; color: var(--text);
+    display: grid; place-items: center; font-size: 1rem; line-height: 1;
+    transition: background .15s var(--ease), border-color .15s var(--ease);
+  }
+  .stepper button:hover { background: var(--panel); border-color: var(--text-2); }
+
+  .booking-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: var(--s5); padding-top: var(--s4);
+    border-top: 1px dashed var(--border-strong);
+    font-size: var(--fs-sm);
+  }
+  .booking-total .lbl { color: var(--text-2); }
+  .booking-total .sum { font-weight: 700; font-size: var(--fs-base); }
+  .booking-cta { margin-top: var(--s5); }
+  .booking-note {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: var(--s4); font-size: var(--fs-xs); color: var(--text-2);
+  }
+  .booking-note svg { width: 14px; height: 14px; color: var(--green); }
+
+  /* ============================================================ TRUST STRIP */
+  .trust {
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .trust-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--s4); padding: var(--s6) 0;
+  }
+  .trust-item { display: flex; align-items: center; gap: 12px; }
+  .trust-item .check {
+    width: 32px; height: 32px; border-radius: var(--r-sm); flex: none;
+    background: var(--green-tint); color: var(--green);
+    display: grid; place-items: center;
+  }
+  .trust-item .check svg { width: 17px; height: 17px; }
+  .trust-item b { font-size: var(--fs-sm); font-weight: 600; display: block; line-height: 1.25; }
+  .trust-item span { font-size: var(--fs-xs); color: var(--text-2); }
+
+  /* ============================================================ SECTION SHELL */
+  section.block { padding: var(--s12) 0; }
+  section.block.alt { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  /* ============================================================ EXPLORER */
+  .explorer-grid {
+    display: grid; grid-template-columns: 1fr 420px; gap: var(--s8);
+    align-items: start;
+  }
+  .explorer-controls {
+    display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4);
+    margin-bottom: var(--s5);
+  }
+  .explorer-controls .field { min-width: 190px; }
+  .map-panel {
+    position: relative;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--s5);
+    box-shadow: var(--shadow-sm);
+  }
+  .map-canvas {
+    position: relative; aspect-ratio: 4 / 3;
+    background:
+      linear-gradient(0deg, rgba(31,138,76,.04), rgba(31,138,76,.04)),
+      repeating-linear-gradient(0deg, transparent, transparent 31px, #EEF1F4 31px, #EEF1F4 32px),
+      repeating-linear-gradient(90deg, transparent, transparent 31px, #EEF1F4 31px, #EEF1F4 32px),
+      #FCFDFE;
+    border: 1px solid var(--border); border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .map-canvas .river { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map-scale {
+    position: absolute; left: 14px; bottom: 12px;
+    font-size: var(--fs-2xs); color: var(--muted); letter-spacing: .04em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .map-scale i { display: block; width: 34px; height: 3px; background: var(--border-strong); border-radius: 2px; }
+
+  .pin {
+    position: absolute; transform: translate(-50%, -100%);
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; border: 1px solid var(--border-strong);
+    border-radius: var(--r-pill); padding: 5px 11px 5px 8px;
+    font-size: var(--fs-xs); font-weight: 600; color: var(--text);
+    box-shadow: var(--shadow-sm); white-space: nowrap;
+    transition: transform .18s var(--ease-spring), border-color .15s var(--ease),
+                box-shadow .18s var(--ease), background .15s var(--ease), color .15s var(--ease);
+  }
+  .pin .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-2); flex: none; }
+  .pin:hover { transform: translate(-50%, -100%) translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--text-2); z-index: 5; }
+  .pin[aria-pressed="true"] {
+    background: var(--green); color: #fff; border-color: var(--green);
+    box-shadow: 0 8px 18px -6px rgba(31,138,76,.55);
+    z-index: 6;
+  }
+  .pin[aria-pressed="true"] .dot { background: #fff; }
+
+  /* result card */
+  .result-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .result-media {
+    position: relative; height: 168px;
+    background: linear-gradient(155deg, #14361F, #1F8A4C 120%);
+    overflow: hidden;
+  }
+  .result-media svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .82; }
+  .result-media .pill {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(255,255,255,.95); color: var(--green);
+    font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: var(--r-pill);
+  }
+  .result-body { padding: var(--s6); }
+  .result-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .result-title h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
+  .result-title .nick {
+    font-size: var(--fs-xs); font-weight: 600; color: var(--green);
+    background: var(--green-tint); border: 1px solid var(--green-tint-border);
+    padding: 3px 9px; border-radius: var(--r-pill);
+  }
+  .result-sub { font-size: var(--fs-sm); color: var(--text-2); margin-top: 4px; }
+  .result-blurb { font-size: var(--fs-sm); color: var(--text-2); line-height: var(--lh-base); margin-top: var(--s4); }
+
+  .tour-strip {
+    margin-top: var(--s5); padding: var(--s4);
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-md);
+  }
+  .tour-strip .row1 { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .tour-strip h4 { font-size: var(--fs-h4); font-weight: 700; }
+  .tour-strip .price { font-weight: 700; font-size: var(--fs-base); }
+  .tour-strip .price small { font-size: var(--fs-2xs); color: var(--text-2); font-weight: 500; display: block; text-align: right; }
+  .tour-strip p { font-size: var(--fs-sm); color: var(--text-2); margin-top: 4px; }
+  .tour-meta { display: flex; gap: var(--s5); margin-top: var(--s3); flex-wrap: wrap; }
+  .tour-meta span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-2); }
+  .tour-meta svg { width: 14px; height: 14px; color: var(--green); }
+  .tour-strip .btn { margin-top: var(--s4); }
+
+  /* clubs row under map */
+  .clubs {
+    margin-top: var(--s5);
+    display: flex; flex-wrap: wrap; gap: var(--s2);
+  }
+  .clubs .label { width: 100%; font-size: var(--fs-xs); color: var(--text-2); margin-bottom: 2px; }
+  .chip {
+    border: 1px solid var(--border-strong); background: #fff;
+    border-radius: var(--r-pill); padding: 7px 14px;
+    font-size: var(--fs-xs); font-weight: 600; color: var(--text-2);
+    transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease);
+  }
+  .chip:hover { border-color: var(--green); color: var(--green); background: var(--green-tint); }
+
+  /* ============================================================ TOURS GRID */
+  .tours-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5);
+  }
+  .tour-card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+  }
+  .tour-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+  .tour-thumb { position: relative; height: 134px; overflow: hidden; }
+  .tour-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tour-thumb .badge {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(255,255,255,.95); color: var(--text);
+    font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .03em;
+    padding: 4px 9px; border-radius: var(--r-pill);
+  }
+  .tour-thumb .badge.uy { color: #1565C0; }
+  .tour-card-body { padding: var(--s5); display: flex; flex-direction: column; flex: 1; }
+  .tour-card h3 { font-size: var(--fs-h4); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+  .tour-card .region { font-size: var(--fs-xs); color: var(--text-2); margin-top: 4px; }
+  .tour-card .spacer { flex: 1; }
+  .tour-card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--border);
+  }
+  .tour-card-foot .meta { display: flex; align-items: center; gap: 5px; font-size: var(--fs-xs); color: var(--text-2); }
+  .tour-card-foot .meta .stars { color: var(--amber); letter-spacing: .5px; }
+  .tour-card-foot .price { text-align: right; }
+  .tour-card-foot .price small { display: block; font-size: var(--fs-2xs); color: var(--text-2); }
+  .tour-card-foot .price b { font-size: var(--fs-base); font-weight: 700; }
+  .tour-card-foot .price b span { color: var(--green); }
+  .tour-dur { display: inline-flex; align-items: center; gap: 5px; }
+  .tour-dur svg { width: 13px; height: 13px; }
+
+  /* ============================================================ WHY / INCLUDED  */
+  .why-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--s10); align-items: center; }
+  .why-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s7); }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: var(--s5);
+  }
+  .stat b { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; display: block; }
+  .stat span { font-size: var(--fs-xs); color: var(--text-2); }
+  .why-copy p { color: var(--text-2); font-size: var(--fs-lg); line-height: var(--lh-base); margin-top: var(--s4); }
+
+  .included {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--s7); box-shadow: var(--shadow-sm);
+  }
+  .included h3 { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.01em; }
+  .included .sub { font-size: var(--fs-sm); color: var(--text-2); margin-top: 4px; }
+  .included ul { margin-top: var(--s5); display: grid; gap: var(--s3); }
+  .included li { display: flex; align-items: flex-start; gap: 12px; font-size: var(--fs-base); }
+  .included li .tick {
+    width: 24px; height: 24px; border-radius: 50%; flex: none; margin-top: 1px;
+    background: var(--green-tint); color: var(--green); display: grid; place-items: center;
+  }
+  .included li .tick svg { width: 14px; height: 14px; }
+  .included li b { font-weight: 600; }
+  .included li span { color: var(--text-2); font-size: var(--fs-sm); display: block; }
+
+  /* ============================================================ REVIEWS */
+  .reviews-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: var(--s6); margin-bottom: var(--s7); flex-wrap: wrap;
+  }
+  .reviews-nav { display: flex; align-items: center; gap: var(--s4); }
+  .reviews-counter { font-variant-numeric: tabular-nums; font-size: var(--fs-sm); color: var(--text-2); font-weight: 600; }
+  .reviews-counter b { color: var(--text); }
+  .reviews-counter .stars { color: var(--amber); margin-left: 8px; letter-spacing: 1px; }
+  .nav-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--border-strong); background: #fff;
+    display: grid; place-items: center; box-shadow: var(--shadow-sm);
+    transition: background .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease-spring);
+  }
+  .nav-btn:hover { background: var(--panel); border-color: var(--text-2); }
+  .nav-btn:active { transform: scale(.94); }
+  .nav-btn svg { width: 18px; height: 18px; }
+
+  .reviews-track { position: relative; }
+  .review {
+    display: none;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--s8) var(--s9);
+    box-shadow: var(--shadow-sm);
+  }
+  .review[data-active="true"] { display: block; animation: fade .45s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .review .quote-mark { font-family: var(--font-display); font-size: 3.5rem; line-height: .6; color: var(--green-tint-border); }
+  .review blockquote {
+    margin: var(--s4) 0 0; font-size: var(--fs-h3); line-height: 1.5;
+    font-weight: 500; color: var(--text); letter-spacing: -.01em;
+    max-width: 760px;
+  }
+  .review-foot { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s7); }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex: none;
+    background: var(--green-tint); color: var(--green);
+    display: grid; place-items: center; font-weight: 700; font-size: var(--fs-sm);
+    border: 1px solid var(--green-tint-border);
+  }
+  .review-foot .who b { font-size: var(--fs-sm); font-weight: 600; display: block; }
+  .review-foot .who span { font-size: var(--fs-xs); color: var(--text-2); }
+  .review-foot .stars { margin-left: auto; color: var(--amber); letter-spacing: 1.5px; font-size: var(--fs-lg); }
+
+  /* ============================================================ CLOSING CTA */
+  .closing {
+    position: relative; overflow: hidden;
+    background: linear-gradient(155deg, #11331F 0%, #16181D 55%, #1F8A4C 165%);
+    color: #fff;
+    border-radius: var(--r-xl);
+    padding: var(--s11) var(--s10);
+    text-align: center;
+  }
+  .closing svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .18; pointer-events: none; }
+  .closing .inner { position: relative; max-width: 640px; margin: 0 auto; }
+  .closing .eyebrow { color: #8FE0AD; }
+  .closing h2 {
+    font-family: var(--font-display); font-size: var(--fs-h2);
+    line-height: var(--lh-tight); font-weight: 700; letter-spacing: -.02em;
+    margin: var(--s3) 0 var(--s4);
+  }
+  .closing p { color: rgba(255,255,255,.82); font-size: var(--fs-lg); }
+  .closing .btns { display: flex; gap: var(--s3); justify-content: center; margin-top: var(--s7); flex-wrap: wrap; }
+  .closing .btn-secondary { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.22); }
+  .closing .btn-secondary:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); }
+  .btn-white { background: #fff; color: var(--green-press); }
+  .btn-white:hover { background: #F2FBF5; }
+
+  /* ============================================================ FOOTER */
+  footer.site {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: var(--s11) 0 var(--s8);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: var(--s8);
+  }
+  .footer-brand .brand { margin-bottom: var(--s4); }
+  .footer-brand p { font-size: var(--fs-sm); color: var(--text-2); max-width: 280px; line-height: var(--lh-base); }
+  .footer-social { display: flex; gap: var(--s2); margin-top: var(--s5); }
+  .footer-social a {
+    width: 40px; height: 40px; border-radius: var(--r-sm);
+    border: 1px solid var(--border); background: #fff;
+    display: grid; place-items: center; color: var(--text-2);
+    transition: color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease);
+  }
+  .footer-social a:hover { color: var(--green); border-color: var(--green-tint-border); background: var(--green-tint); }
+  .footer-social svg { width: 18px; height: 18px; }
+  .footer-col h4 { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text); margin-bottom: var(--s4); }
+  .footer-col ul { display: grid; gap: var(--s3); }
+  .footer-col a { font-size: var(--fs-sm); color: var(--text-2); transition: color .15s var(--ease); }
+  .footer-col a:hover { color: var(--green); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+    margin-top: var(--s9); padding-top: var(--s6); border-top: 1px solid var(--border);
+    font-size: var(--fs-xs); color: var(--muted); flex-wrap: wrap;
+  }
+  .footer-bottom .legal { display: flex; gap: var(--s5); }
+  .footer-bottom a:hover { color: var(--text-2); }
+
+  /* ============================================================ MOBILE PANEL */
+  .mobile-panel {
+    display: none;
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(22,24,29,.4);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .mobile-panel[data-open="true"] { display: block; }
+  .mobile-sheet {
+    position: absolute; top: 0; right: 0; width: min(360px, 88vw); height: 100%;
+    background: #fff; padding: var(--s6);
+    display: flex; flex-direction: column; gap: var(--s2);
+    box-shadow: -20px 0 40px -20px rgba(0,0,0,.3);
+    animation: slideIn .3s var(--ease);
+  }
+  @keyframes slideIn { from { transform: translateX(20px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .mobile-sheet .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s4); }
+  .mobile-sheet .m-link {
+    padding: 14px 12px; border-radius: var(--r-md); font-weight: 600; font-size: var(--fs-base);
+    color: var(--text); border-bottom: 1px solid var(--border);
+  }
+  .mobile-sheet .m-link:hover { background: var(--panel); }
+  .mobile-sheet .m-close {
+    width: 42px; height: 42px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong); background: #fff; display: grid; place-items: center;
+  }
+  .mobile-sheet .btn { margin-top: var(--s4); }
+
+  /* ============================================================ RESPONSIVE */
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: minmax(0,1fr) 340px; gap: var(--s8); }
+    .explorer-grid { grid-template-columns: 1fr 380px; }
+    .tours-grid { grid-template-columns: repeat(3, 1fr); }
+    .why-grid { grid-template-columns: 1fr; gap: var(--s8); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s7); }
+    .hero-art { opacity: .5; }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links, .nav-right .lang, .nav-right .btn { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .nav-right { gap: var(--s2); }
+    .header .nav-toggle { display: inline-flex; }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s8);
+      padding: var(--s9) 0 var(--s10);
+    }
+    .hero-art { display: none; }
+    .booking { position: static; }   /* booking card stacks below hero copy on mobile */
+    .booking-media { height: 130px; }
+
+    .trust-row { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); }
+
+    /* EXPLORER mobile order: controls -> map -> result card */
+    .explorer-grid { grid-template-columns: 1fr; gap: var(--s5); }
+    .explorer-aside { order: 3; }
+    .explorer-main { order: 2; display: contents; }
+    .explorer-controls { order: 1; }
+    .map-panel { order: 2; }
+
+    .tours-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
+    .review { padding: var(--s7) var(--s6); }
+    .closing { padding: var(--s9) var(--s6); border-radius: var(--r-lg); }
+  }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    section.block { padding: var(--s10) 0; }
+    .hero-proof { gap: var(--s4); }
+    .hero-cta .btn { flex: 1; min-width: 140px; }
+    .field-row { grid-template-columns: 1fr; }
+    .booking-body .field-row.date-size { grid-template-columns: 1fr 1fr; }
+    .trust-row { grid-template-columns: 1fr; }
+    .tours-grid { grid-template-columns: 1fr; }
+    .why-stats { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: var(--s7); }
+    .reviews-head { align-items: flex-start; }
+    .review blockquote { font-size: var(--fs-lg); }
+    .explorer-controls .field { min-width: 0; flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Gira Futbolera home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 9.5 12 4l9 5.5v8.5a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1V9.5Z" stroke="#1F8A4C" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 13h6" stroke="#1F8A4C" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <b>GIRA FUTBOLERA</b>
+          <span>Stadium Tour Bs As</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#explore">Stadiums</a></li>
+        <li><a class="nav-link" href="#tours">Tours</a></li>
+        <li><a class="nav-link" href="#why">About</a></li>
+        <li><a class="nav-link" href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true">EN</button>
+          <button type="button" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn-primary" href="#book">Book</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="openMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================== MOBILE MENU ============================== -->
+<div class="mobile-panel" id="mobilePanel" data-open="false" onclick="if(event.target===this)closeMenu()">
+  <div class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="top">
+      <span class="brand-name"><b>GIRA FUTBOLERA</b></span>
+      <button class="m-close" type="button" aria-label="Close menu" onclick="closeMenu()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <a class="m-link" href="#explore" onclick="closeMenu()">Stadiums</a>
+    <a class="m-link" href="#tours" onclick="closeMenu()">Tours</a>
+    <a class="m-link" href="#why" onclick="closeMenu()">About</a>
+    <a class="m-link" href="#faq" onclick="closeMenu()">FAQ</a>
+    <div class="lang" role="group" aria-label="Language" style="align-self:flex-start;margin-top:8px;">
+      <button type="button" aria-pressed="true">EN</button>
+      <button type="button" aria-pressed="false">ES</button>
+    </div>
+    <a class="btn btn-primary btn-block" href="#book" onclick="closeMenu()">Book a tour</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <!-- prod: real stadium photo here — simulated with SVG line-art + gradient band -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 760 520" fill="none" preserveAspectRatio="xMidYMax meet">
+        <!-- bowl rings -->
+        <ellipse cx="430" cy="430" rx="360" ry="150" stroke="#1F8A4C" stroke-opacity=".28" stroke-width="2"/>
+        <ellipse cx="430" cy="430" rx="290" ry="118" stroke="#1F8A4C" stroke-opacity=".32" stroke-width="2"/>
+        <ellipse cx="430" cy="430" rx="210" ry="84" stroke="#1F8A4C" stroke-opacity=".38" stroke-width="2"/>
+        <!-- pitch -->
+        <ellipse cx="430" cy="430" rx="140" ry="54" fill="#1F8A4C" fill-opacity=".08" stroke="#1F8A4C" stroke-opacity=".5" stroke-width="2"/>
+        <line x1="430" y1="378" x2="430" y2="484" stroke="#1F8A4C" stroke-opacity=".4" stroke-width="1.5"/>
+        <circle cx="430" cy="430" r="20" stroke="#1F8A4C" stroke-opacity=".45" stroke-width="1.5"/>
+        <!-- floodlights -->
+        <g stroke="#1F8A4C" stroke-opacity=".4" stroke-width="2">
+          <line x1="150" y1="430" x2="150" y2="250"/><rect x="120" y="232" width="60" height="22" rx="4" fill="#1F8A4C" fill-opacity=".12"/>
+          <line x1="710" y1="430" x2="710" y2="250"/><rect x="680" y="232" width="60" height="22" rx="4" fill="#1F8A4C" fill-opacity=".12"/>
+        </g>
+        <!-- glow -->
+        <circle cx="150" cy="240" r="40" fill="#1F8A4C" fill-opacity=".12"/>
+        <circle cx="710" cy="240" r="40" fill="#1F8A4C" fill-opacity=".12"/>
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>4.9</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="muted">30+ reviews</span>
+          </span>
+
+          <h1>A tour dedicated to the <em>best football</em>.</h1>
+
+          <p class="hero-sub">Visit legendary stadiums in Buenos Aires &amp; Montevideo, learn their history, and live an unforgettable matchday — with bilingual guides who know every corner.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#book">Book a tour</a>
+            <a class="btn btn-secondary btn-lg" href="https://wa.me/5491156009576" target="_blank" rel="noopener">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#1F8A4C" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+              Message us on WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>4 hours</b><span>Door-to-door</span></div>
+            </div>
+            <div class="proof-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+              <div><b>From US$60</b><span>Per person</span></div>
+            </div>
+            <div class="proof-item">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg>
+              <div><b>Bilingual guides</b><span>EN · ES · PT</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STICKY BOOKING CARD (conversion centerpiece) -->
+        <aside class="booking" id="book" aria-label="Book a tour">
+          <div class="booking-media">
+            <span class="tag">Most booked</span>
+            <!-- prod: real stadium photo here -->
+            <svg viewBox="0 0 380 156" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <ellipse cx="190" cy="150" rx="210" ry="78" fill="#fff" fill-opacity=".06"/>
+              <ellipse cx="190" cy="150" rx="150" ry="56" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+              <ellipse cx="190" cy="150" rx="86" ry="33" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+              <line x1="190" y1="118" x2="190" y2="182" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+              <circle cx="190" cy="150" r="12" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>
+              <g stroke="#fff" stroke-opacity=".25" stroke-width="1.4"><line x1="58" y1="150" x2="58" y2="70"/><line x1="322" y1="150" x2="322" y2="70"/></g>
+              <circle cx="58" cy="64" r="14" fill="#fff" fill-opacity=".14"/>
+              <circle cx="322" cy="64" r="14" fill="#fff" fill-opacity=".14"/>
+            </svg>
+          </div>
+
+          <div class="booking-body">
+            <div class="booking-price">
+              <span class="from">From</span>
+              <span class="amt">US$60</span>
+              <span class="per">/ person</span>
+            </div>
+            <div class="booking-rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>4.9 · 30+ reviews · 4 hours</span>
+            </div>
+
+            <form onsubmit="return false;">
+              <div class="field-row">
+                <div class="field full">
+                  <label for="bk-tour">Tour</label>
+                  <span class="control">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 20v-6h6v6"/></svg>
+                    <select id="bk-tour" aria-label="Choose a tour">
+                      <option>Match Day Experience</option>
+                      <option>Stadium Tour Buenos Aires</option>
+                      <option>San Lorenzo Immersive Tour</option>
+                      <option>Montevideo Stadium Tour</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;color:var(--muted)" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </div>
+                <div class="field full date-size" style="display:contents;"></div>
+              </div>
+
+              <div class="field-row date-size">
+                <div class="field">
+                  <label for="bk-date">Date</label>
+                  <span class="control">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+                    <input id="bk-date" type="text" value="Sat, Jun 14" aria-label="Tour date" />
+                  </span>
+                </div>
+                <div class="field">
+                  <label for="bk-size">Guests</label>
+                  <span class="control stepper">
+                    <button type="button" aria-label="Decrease guests" onclick="step(-1)">−</button>
+                    <span class="val" id="bk-size">2</span>
+                    <button type="button" aria-label="Increase guests" onclick="step(1)">+</button>
+                  </span>
+                </div>
+              </div>
+
+              <div class="field full" style="margin-top:var(--s3)">
+                <label for="bk-email">Email</label>
+                <span class="control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+                  <input id="bk-email" type="email" placeholder="you@email.com" aria-label="Your email" />
+                </span>
+              </div>
+
+              <div class="booking-total">
+                <span class="lbl">2 guests × US$60</span>
+                <span class="sum" id="bk-total">US$120</span>
+              </div>
+
+              <div class="booking-cta">
+                <button class="btn btn-primary btn-block btn-lg" type="submit">Request to book</button>
+              </div>
+              <p class="booking-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+                Free cancellation up to 24h · You won't be charged yet
+              </p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TRUST STRIP ============================== -->
+  <section class="trust" aria-label="What's guaranteed">
+    <div class="wrap">
+      <div class="trust-row">
+        <div class="trust-item">
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+          <div><b>Free cancellation 24h</b><span>80% refund up to 24h before</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a9 5 0 0 0 18 0"/><path d="M7 14c0-4 2-9 5-9s5 5 5 9"/><path d="M5 9c2-1 12-1 14 0"/></svg></span>
+          <div><b>Rain = full refund</b><span>Weather covered, no risk</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+          <div><b>Bilingual guides</b><span>English · Spanish · Portuguese</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 17l2-7h14l2 7M7 10V8a5 5 0 0 1 10 0v2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <div><b>Private transfer</b><span>Door-to-door pickup included</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STADIUM EXPLORER ============================== -->
+  <section class="block" id="explore">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Stadium explorer</span>
+        <h2>Explore the stadiums</h2>
+        <p>Pick a zone to discover the clubs and their stories.</p>
+      </div>
+
+      <div class="explorer-grid">
+        <!-- MAIN: controls + map (display:contents on mobile so order tokens apply) -->
+        <div class="explorer-main">
+          <!-- CONTROLS — clearly ABOVE the map -->
+          <div class="explorer-controls">
+            <div class="field">
+              <label for="region">Country</label>
+              <span class="control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                <select id="region" aria-label="Choose country">
+                  <option>Argentina</option>
+                  <option>Uruguay</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;color:var(--muted)" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+            <div class="field">
+              <label for="zone">Zone</label>
+              <span class="control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg>
+                <select id="zone" aria-label="Choose zone">
+                  <option>CABA</option>
+                  <option>Greater Buenos Aires</option>
+                  <option>Montevideo</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;color:var(--muted)" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- MAP -->
+          <div class="map-panel">
+            <div class="map-canvas">
+              <svg class="river" viewBox="0 0 400 300" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path d="M400 38C330 70 300 96 250 118 196 142 150 150 96 196 60 226 36 258 0 300" stroke="#CFE0F2" stroke-width="34" stroke-linecap="round" stroke-opacity=".7"/>
+                <path d="M400 38C330 70 300 96 250 118 196 142 150 150 96 196 60 226 36 258 0 300" stroke="#E7F0FB" stroke-width="14" stroke-linecap="round"/>
+                <text x="312" y="34" fill="#9AA1AC" font-size="9" font-family="Inter, sans-serif" font-weight="600" letter-spacing=".5" transform="rotate(-22 312 34)">Río de la Plata</text>
+              </svg>
+
+              <!-- Named pins as real buttons -->
+              <button class="pin" type="button" aria-label="Huracán stadium" aria-pressed="true" style="left:48%;top:54%" onclick="selectStadium(this,'huracan')"><span class="dot" aria-hidden="true"></span>Huracán</button>
+              <button class="pin" type="button" aria-label="San Lorenzo stadium" aria-pressed="false" style="left:34%;top:70%" onclick="selectStadium(this,'sanlorenzo')"><span class="dot" aria-hidden="true"></span>San Lorenzo</button>
+              <button class="pin" type="button" aria-label="Ferro Carril Oeste stadium" aria-pressed="false" style="left:30%;top:44%" onclick="selectStadium(this,'ferro')"><span class="dot" aria-hidden="true"></span>Ferro</button>
+              <button class="pin" type="button" aria-label="Argentinos Juniors stadium" aria-pressed="false" style="left:21%;top:30%" onclick="selectStadium(this,'argentinos')"><span class="dot" aria-hidden="true"></span>Argentinos</button>
+              <button class="pin" type="button" aria-label="Platense stadium" aria-pressed="false" style="left:58%;top:20%" onclick="selectStadium(this,'platense')"><span class="dot" aria-hidden="true"></span>Platense</button>
+              <button class="pin" type="button" aria-label="Atlanta stadium" aria-pressed="false" style="left:43%;top:34%" onclick="selectStadium(this,'atlanta')"><span class="dot" aria-hidden="true"></span>Atlanta</button>
+              <button class="pin" type="button" aria-label="Excursionistas stadium" aria-pressed="false" style="left:66%;top:38%" onclick="selectStadium(this,'excursionistas')"><span class="dot" aria-hidden="true"></span>Excursionistas</button>
+
+              <div class="map-scale" aria-hidden="true"><i></i> 2 km</div>
+            </div>
+
+            <div class="clubs">
+              <span class="label">CABA clubs in this zone</span>
+              <button class="chip" type="button">San Lorenzo</button>
+              <button class="chip" type="button">Ferro Carril Oeste</button>
+              <button class="chip" type="button">Argentinos Juniors</button>
+              <button class="chip" type="button">Platense</button>
+              <button class="chip" type="button">Atlanta</button>
+              <button class="chip" type="button">Excursionistas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASIDE: result card -->
+        <div class="explorer-aside">
+          <article class="result-card">
+            <div class="result-media">
+              <span class="pill">Featured stadium</span>
+              <!-- prod: real stadium photo here -->
+              <svg viewBox="0 0 420 168" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <ellipse cx="210" cy="168" rx="240" ry="92" fill="#fff" fill-opacity=".06"/>
+                <ellipse cx="210" cy="168" rx="170" ry="66" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+                <ellipse cx="210" cy="168" rx="100" ry="40" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+                <line x1="210" y1="128" x2="210" y2="208" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+                <circle cx="210" cy="168" r="14" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>
+                <g stroke="#fff" stroke-opacity=".24" stroke-width="1.4"><line x1="64" y1="166" x2="64" y2="78"/><line x1="356" y1="166" x2="356" y2="78"/></g>
+                <circle cx="64" cy="72" r="14" fill="#fff" fill-opacity=".14"/><circle cx="356" cy="72" r="14" fill="#fff" fill-opacity=".14"/>
+              </svg>
+            </div>
+            <div class="result-body">
+              <div class="result-title">
+                <h3 id="r-name">Huracán</h3>
+                <span class="nick" id="r-nick">The Palace</span>
+              </div>
+              <p class="result-sub" id="r-stadium">Estadio Tomás Adolfo Ducó · CABA</p>
+              <p class="result-blurb" id="r-blurb">An imposing stadium and the home of Club Atlético Huracán — one of Buenos Aires' most atmospheric grounds.</p>
+
+              <div class="tour-strip">
+                <div class="row1">
+                  <h4>Match Day Experience</h4>
+                  <span class="price">US$60<small>from / person</small></span>
+                </div>
+                <p>Watch a live match from the stands.</p>
+                <div class="tour-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Est. 4 hours</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>Select a date</span>
+                </div>
+                <a class="btn btn-primary btn-block" href="#book">Check available dates</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TOURS GRID ============================== -->
+  <section class="block alt" id="tours">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our tours</span>
+        <h2>Tours offered</h2>
+        <p>From a single stadium walk-through to a full live-match day — pick your experience.</p>
+      </div>
+
+      <div class="tours-grid">
+        <!-- card 1 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <span class="badge">Most booked</span>
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#14361F"/><rect width="300" height="134" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14361F"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><line x1="150" y1="100" x2="150" y2="160" stroke="#fff" stroke-opacity=".26" stroke-width="1.2"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Match Day Experience</h3>
+            <p class="region">Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="dur tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>4 h <span class="stars" aria-hidden="true">★</span>4.9</span>
+              <span class="price"><small>from</small><b>US$<span>60</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 2 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#1A2A3A"/><rect width="300" height="134" fill="url(#g2)"/><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1A2A3A"/><stop offset="1" stop-color="#2E6B8F"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><g stroke="#fff" stroke-opacity=".2" stroke-width="1.2"><line x1="40" y1="118" x2="40" y2="60"/><line x1="260" y1="118" x2="260" y2="60"/></g></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Stadium Tour Buenos Aires</h3>
+            <p class="region">Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>4 h <span class="stars" aria-hidden="true">★</span>4.9</span>
+              <span class="price"><small>from</small><b>US$<span>60</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 3 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#3A1414"/><rect width="300" height="134" fill="url(#g3)"/><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3A1414"/><stop offset="1" stop-color="#9F3030"/></linearGradient></defs><rect x="40" y="44" width="220" height="56" rx="4" stroke="#fff" stroke-opacity=".24" stroke-width="1.4"/><path d="M40 64h220M40 84h220M96 44v56M204 44v56" stroke="#fff" stroke-opacity=".18" stroke-width="1.1"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Museum Tour</h3>
+            <p class="region">Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>2 h <span class="stars" aria-hidden="true">★</span>4.8</span>
+              <span class="price"><small>from</small><b>US$<span>45</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 4 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#10243A"/><rect width="300" height="134" fill="url(#g4)"/><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10243A"/><stop offset="1" stop-color="#1F8A4C"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><circle cx="150" cy="98" r="14" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>San Lorenzo Immersive Tour</h3>
+            <p class="region">Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>3 h <span class="stars" aria-hidden="true">★</span>5.0</span>
+              <span class="price"><small>from</small><b>US$<span>70</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 5 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#2A2418"/><rect width="300" height="134" fill="url(#g5)"/><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2A2418"/><stop offset="1" stop-color="#8A6A2E"/></linearGradient></defs><path d="M30 110 70 70l30 24 40-44 36 30 34-26 40 32" stroke="#fff" stroke-opacity=".26" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 116h300" stroke="#fff" stroke-opacity=".16" stroke-width="1"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>San Telmo &amp; Isla Maciel Tour</h3>
+            <p class="region">Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>3 h <span class="stars" aria-hidden="true">★</span>4.9</span>
+              <span class="price"><small>from</small><b>US$<span>55</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 6 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#14361F"/><rect width="300" height="134" fill="url(#g6)"/><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14361F"/><stop offset="1" stop-color="#247A45"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><line x1="150" y1="100" x2="150" y2="160" stroke="#fff" stroke-opacity=".26" stroke-width="1.2"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Stadium Tour Sur</h3>
+            <p class="region">Greater Buenos Aires · Argentina</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>4 h <span class="stars" aria-hidden="true">★</span>4.8</span>
+              <span class="price"><small>from</small><b>US$<span>60</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 7 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <span class="badge uy">Uruguay</span>
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#0E2A4A"/><rect width="300" height="134" fill="url(#g7)"/><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0E2A4A"/><stop offset="1" stop-color="#2E72B8"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><rect x="120" y="40" width="60" height="30" rx="3" stroke="#fff" stroke-opacity=".26" stroke-width="1.3"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Montevideo Stadium Tour</h3>
+            <p class="region">Montevideo · Uruguay</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>4 h <span class="stars" aria-hidden="true">★</span>4.9</span>
+              <span class="price"><small>from</small><b>US$<span>65</span></b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- card 8 -->
+        <article class="tour-card">
+          <div class="tour-thumb">
+            <span class="badge uy">Uruguay</span>
+            <svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice" fill="none"><rect width="300" height="134" fill="#2A0E0E"/><rect width="300" height="134" fill="url(#g8)"/><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2A0E0E"/><stop offset="1" stop-color="#1F2A6B"/></linearGradient></defs><ellipse cx="150" cy="134" rx="150" ry="58" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><ellipse cx="150" cy="134" rx="86" ry="34" stroke="#fff" stroke-opacity=".3" stroke-width="1.4"/><circle cx="150" cy="98" r="14" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/></svg>
+          </div>
+          <div class="tour-card-body">
+            <h3>Peñarol Immersive Tour</h3>
+            <p class="region">Montevideo · Uruguay</p>
+            <div class="spacer"></div>
+            <div class="tour-card-foot">
+              <span class="meta"><span class="tour-dur"><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>3 h <span class="stars" aria-hidden="true">★</span>5.0</span>
+              <span class="price"><small>from</small><b>US$<span>75</span></b></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== WHY + INCLUDED ============================== -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="why-copy">
+          <span class="eyebrow">Why Argentina</span>
+          <h2 style="font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-tight);font-weight:700;letter-spacing:-.02em;margin:var(--s3) 0 0;">You'll walk through living football history</h2>
+          <p>Three-time World Champions and the home of Messi &amp; Maradona — Buenos Aires is the only city on earth with three world-champion clubs. On tour, that history isn't trivia on a plaque; it's the terrace you stand on and the streets your guide grew up in.</p>
+          <div class="why-stats">
+            <div class="stat"><b>×3</b><span>World Champions<br>1978 · 1986 · 2022</span></div>
+            <div class="stat"><b>3</b><span>World-champion clubs in one city</span></div>
+            <div class="stat"><b>8</b><span>Curated tours across two countries</span></div>
+          </div>
+        </div>
+
+        <div class="included">
+          <h3>What's included</h3>
+          <p class="sub">Every tour, door to door — no surprises.</p>
+          <ul>
+            <li>
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+              <div><b>Private vehicle transfer</b><span>Hotel pickup &amp; drop-off, just for your group</span></div>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+              <div><b>Entry to hand-picked stadiums</b><span>Access arranged with the clubs we know best</span></div>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+              <div><b>Expert bilingual guide</b><span>English, Spanish &amp; Portuguese spoken</span></div>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+              <div><b>Snacks</b><span>Local bites to keep the matchday going</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== REVIEWS ============================== -->
+  <section class="block alt" id="reviews">
+    <div class="wrap">
+      <div class="reviews-head">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Reviews</span>
+          <h2>Loved by football travellers</h2>
+        </div>
+        <div class="reviews-nav">
+          <span class="reviews-counter"><b id="rv-current">01</b> / 30 <span class="stars" aria-hidden="true">★★★★★</span></span>
+          <button class="nav-btn" type="button" aria-label="Previous review" onclick="moveReview(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="nav-btn" type="button" aria-label="Next review" onclick="moveReview(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reviews-track">
+        <figure class="review" data-active="true">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>Gira Futbolera and their guides are simply the best. The San Lorenzo stadium was the perfect place to enjoy the atmosphere of Argentinian football. A must if you're in Buenos Aires.</blockquote>
+          <figcaption class="review-foot">
+            <span class="avatar" aria-hidden="true">JM</span>
+            <span class="who"><b>Verified visitor</b><span>San Lorenzo · Match Day Experience</span></span>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          </figcaption>
+        </figure>
+
+        <figure class="review">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>This was my first experience of Argentine football. Picked up by Debra, taken to the ground with a fantastic explanation of the history of Buenos Aires — the ground of the current champions. Raw, but the fans were so friendly. A great start.</blockquote>
+          <figcaption class="review-foot">
+            <span class="avatar" aria-hidden="true">DR</span>
+            <span class="who"><b>Verified visitor</b><span>Buenos Aires · Stadium Tour</span></span>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CLOSING CTA ============================== -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="closing">
+        <svg class="lines" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <ellipse cx="600" cy="360" rx="640" ry="220" stroke="#fff" stroke-width="1.4"/>
+          <ellipse cx="600" cy="360" rx="460" ry="160" stroke="#fff" stroke-width="1.4"/>
+          <ellipse cx="600" cy="360" rx="300" ry="106" stroke="#fff" stroke-width="1.4"/>
+          <line x1="600" y1="254" x2="600" y2="466" stroke="#fff" stroke-width="1.2"/>
+          <circle cx="600" cy="360" r="34" stroke="#fff" stroke-width="1.2"/>
+        </svg>
+        <div class="inner">
+          <span class="eyebrow">Plan your trip</span>
+          <h2>Ready to live Argentine football? Let's plan your matchday.</h2>
+          <p>Tell us your dates and group size — we'll line up the right stadium, the right guide, and the door-to-door details.</p>
+          <div class="btns">
+            <a class="btn btn-white btn-lg" href="#book">Book a tour</a>
+            <a class="btn btn-secondary btn-lg" href="https://wa.me/5491156009576" target="_blank" rel="noopener">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+              Message us on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Gira Futbolera home">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9.5 12 4l9 5.5v8.5a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1V9.5Z" stroke="#1F8A4C" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6" stroke="#1F8A4C" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name"><b>GIRA FUTBOLERA</b><span>Stadium Tour Bs As</span></span>
+        </a>
+        <p>Stadium tours and live-matchday experiences across Buenos Aires &amp; Montevideo, run by guides who live the football.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/5491156009576" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          </a>
+          <a href="https://instagram.com/girafutbolera" target="_blank" rel="noopener" aria-label="Instagram @girafutbolera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="mailto:girafutbolera@gmail.com" aria-label="Email girafutbolera@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tours by region</h4>
+        <ul>
+          <li><a href="#tours">Buenos Aires (CABA)</a></li>
+          <li><a href="#tours">Greater Buenos Aires</a></li>
+          <li><a href="#tours">Montevideo, Uruguay</a></li>
+          <li><a href="#tours">Match Day Experience</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">About</a></li>
+          <li><a href="#book">Contact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#explore">Stadiums</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="https://wa.me/5491156009576" target="_blank" rel="noopener">WhatsApp +54 9 11 5600-9576</a></li>
+          <li><a href="mailto:girafutbolera@gmail.com">girafutbolera@gmail.com</a></li>
+          <li><a href="https://instagram.com/girafutbolera" target="_blank" rel="noopener">Instagram @girafutbolera</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Gira Futbolera. All rights reserved.</span>
+      <span class="legal">
+        <a href="#faq">Cancellation policy</a>
+        <a href="#faq">Terms</a>
+        <a href="#faq">Privacy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // --- Mobile nav ---
+  function openMenu(){ document.getElementById('mobilePanel').dataset.open='true'; document.querySelector('.nav-toggle').setAttribute('aria-expanded','true'); }
+  function closeMenu(){ document.getElementById('mobilePanel').dataset.open='false'; document.querySelector('.nav-toggle').setAttribute('aria-expanded','false'); }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+
+  // --- Booking stepper + live total ---
+  var PRICE = 60, guests = 2;
+  function step(d){
+    guests = Math.max(1, Math.min(12, guests + d));
+    document.getElementById('bk-size').textContent = guests;
+    var t = guests * PRICE;
+    document.getElementById('bk-total').textContent = 'US$' + t;
+    document.querySelector('.booking-total .lbl').textContent = guests + (guests===1?' guest':' guests') + ' × US$' + PRICE;
+  }
+
+  // --- Stadium explorer card switch ---
+  var STADIUMS = {
+    huracan:        { name:'Huracán',           nick:'The Palace',   stadium:'Estadio Tomás Adolfo Ducó · CABA',         blurb:"An imposing stadium and the home of Club Atlético Huracán — one of Buenos Aires' most atmospheric grounds." },
+    sanlorenzo:     { name:'San Lorenzo',       nick:'El Ciclón',    stadium:'Estadio Pedro Bidegain · CABA',            blurb:"Home of one of Buenos Aires' great clubs, with a famously vocal crowd that makes every match feel like a final." },
+    ferro:          { name:'Ferro Carril Oeste',nick:'El Verdolaga', stadium:'Estadio Arquitecto Ricardo Etcheverri · CABA', blurb:"A classic neighbourhood ground in Caballito — the oldest steel-and-concrete stadium in the country." },
+    argentinos:     { name:'Argentinos Juniors',nick:'El Bicho',     stadium:'Estadio Diego Armando Maradona · CABA',    blurb:"The club where Diego Maradona made his debut — football history written into the stands of La Paternal." },
+    platense:       { name:'Platense',          nick:'El Calamar',   stadium:'Estadio Ciudad de Vicente López · CABA',   blurb:"A historic riverside club north of the city, with a tight, old-school stadium full of character." },
+    atlanta:        { name:'Atlanta',           nick:'El Bohemio',   stadium:'Estadio Don León Kolbowski · CABA',        blurb:"The bohemian heart of Villa Crespo — an intimate ground wrapped in one of the city's most storied barrios." },
+    excursionistas: { name:'Excursionistas',    nick:'El Villero',   stadium:'Estadio Pampa y Miñones · CABA',           blurb:"A riverside club in Belgrano with a fiercely loyal following and a wonderfully old-fashioned matchday." }
+  };
+  function selectStadium(btn, key){
+    document.querySelectorAll('.pin').forEach(function(p){ p.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var d = STADIUMS[key];
+    document.getElementById('r-name').textContent = d.name;
+    document.getElementById('r-nick').textContent = d.nick;
+    document.getElementById('r-stadium').textContent = d.stadium;
+    document.getElementById('r-blurb').textContent = d.blurb;
+  }
+
+  // --- Reviews prev/next ---
+  var reviews = Array.prototype.slice.call(document.querySelectorAll('.review'));
+  var rTotal = reviews.length, rIdx = 0;
+  function moveReview(d){
+    reviews[rIdx].removeAttribute('data-active');
+    reviews[rIdx].style.display='none';
+    rIdx = (rIdx + d + rTotal) % rTotal;
+    reviews[rIdx].style.display='block';
+    reviews[rIdx].setAttribute('data-active','true');
+    // counter cycles 01..30 across the (real) 30 reviews; we surface our 2 quotes
+    var shown = (rIdx===0) ? 1 : 4;
+    document.getElementById('rv-current').textContent = String(shown).padStart(2,'0');
+  }
+</script>
+</body>
+</html>

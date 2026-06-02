@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gira Futbolera — Stadium Tours in Buenos Aires &amp; Montevideo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     TOKENS
+     ============================================================ */
+  :root {
+    /* Color */
+    --bg:            #0E0F12;
+    --bg-2:          #111317;
+    --panel:         #16181D;
+    --panel-2:       #1B1E24;
+    --line:          rgba(255,255,255,0.08);
+    --line-2:        rgba(255,255,255,0.14);
+    --line-strong:   rgba(255,255,255,0.22);
+
+    --text:          #F2F3F5;
+    --muted:         #9AA1AC;
+    --faint:         #5B616B;
+
+    --accent:        #16C964;
+    --accent-hi:     #2BE07A;
+    --accent-lo:     #0FA350;
+    --accent-soft:   rgba(22,201,100,0.12);
+    --accent-line:   rgba(22,201,100,0.32);
+    --accent-glow:   rgba(22,201,100,0.20);
+
+    /* Type scale */
+    --font-display: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-text:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --fs-kicker:  0.75rem;   /* 12 */
+    --fs-xs:      0.8125rem; /* 13 */
+    --fs-sm:      0.9375rem; /* 15 */
+    --fs-base:    1rem;      /* 16 */
+    --fs-md:      1.125rem;  /* 18 */
+    --fs-lg:      1.375rem;  /* 22 */
+    --fs-xl:      1.75rem;   /* 28 */
+    --fs-2xl:     2.5rem;    /* 40 */
+    --fs-3xl:     3.5rem;    /* 56 */
+    --fs-4xl:     4.5rem;    /* 72 */
+
+    --lh-tight:  1.05;
+    --lh-snug:   1.18;
+    --lh-body:   1.6;
+
+    /* Spacing (4/8 scale) */
+    --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+    --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px;
+    --s-11: 80px; --s-12: 112px; --s-13: 144px;
+
+    /* Radius */
+    --r-xs: 6px;  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+    /* Shadow (directional, crisp) */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-md: 0 12px 28px -12px rgba(0,0,0,0.7), 0 2px 6px rgba(0,0,0,0.4);
+    --shadow-lg: 0 32px 64px -24px rgba(0,0,0,0.8), 0 8px 20px -8px rgba(0,0,0,0.55);
+    --shadow-accent: 0 16px 40px -16px rgba(22,201,100,0.45);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --maxw: 1200px;
+  }
+
+  /* ============================================================
+     RESET / BASE
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select, button { font-size: inherit; font-family: inherit; }
+
+  h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: var(--lh-snug); }
+  p { margin: 0; }
+
+  ::selection { background: var(--accent-soft); color: var(--accent-hi); }
+
+  /* Focus ring — visible & consistent */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-xs);
+  }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s-7); }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-family: var(--font-text);
+    font-size: var(--fs-kicker);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker::before {
+    content: ""; width: 18px; height: 1px; background: var(--line-strong);
+  }
+  .kicker--center::before { display: none; }
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    font-family: var(--font-text);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    letter-spacing: -0.01em;
+    padding: 12px 20px;
+    border-radius: var(--r-sm);
+    transition: transform .35s var(--ease), background .25s var(--ease), border-color .25s var(--ease), box-shadow .35s var(--ease), color .25s var(--ease);
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn--primary {
+    background: var(--accent);
+    color: #04240F;
+    box-shadow: var(--shadow-accent);
+  }
+  .btn--primary:hover { background: var(--accent-hi); transform: translateY(-2px); box-shadow: 0 22px 48px -16px rgba(22,201,100,0.6); }
+  .btn--primary:active { transform: translateY(0); }
+  .btn--ghost {
+    background: rgba(255,255,255,0.02);
+    border-color: var(--line-2);
+    color: var(--text);
+  }
+  .btn--ghost:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+  .btn--block { width: 100%; padding: 14px 20px; font-size: var(--fs-base); }
+  .btn--lg { padding: 15px 26px; font-size: var(--fs-base); }
+  .btn--sm { padding: 9px 14px; font-size: var(--fs-xs); }
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14,15,18,0.72);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: var(--s-3); }
+  .brand__glyph {
+    width: 34px; height: 34px; border-radius: var(--r-xs);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    display: grid; place-items: center;
+  }
+  .brand__glyph svg { width: 20px; height: 20px; }
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-md);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .brand__sub {
+    display: block;
+    font-family: var(--font-text);
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 3px;
+  }
+
+  .nav__links { display: flex; align-items: center; gap: var(--s-2); }
+  .nav__link {
+    font-size: var(--fs-sm); font-weight: 500; color: var(--muted);
+    padding: 8px 12px; border-radius: var(--r-xs);
+    transition: color .2s var(--ease), background .2s var(--ease);
+  }
+  .nav__link:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+
+  .nav__right { display: flex; align-items: center; gap: var(--s-4); }
+  .langswitch {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--line); border-radius: var(--r-pill);
+    padding: 3px; background: rgba(255,255,255,0.02);
+  }
+  .langswitch button {
+    font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
+    padding: 5px 11px; border-radius: var(--r-pill);
+    transition: color .2s, background .2s;
+  }
+  .langswitch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .langswitch button:hover[aria-pressed="false"] { color: var(--text); }
+
+  .nav__toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: var(--r-sm); place-items: center; background: rgba(255,255,255,0.02); }
+  .nav__toggle svg { width: 20px; height: 20px; stroke: var(--text); }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero { position: relative; overflow: hidden; padding-top: var(--s-12); padding-bottom: var(--s-12); }
+  .hero__bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(22,201,100,0.06), transparent 55%),
+      radial-gradient(60% 50% at 78% 8%, rgba(22,201,100,0.05), transparent 60%),
+      linear-gradient(180deg, #0E0F12 0%, #0B0C0F 100%);
+  }
+  /* Floodlight glow behind headline */
+  .hero__glow {
+    position: absolute; z-index: 0; top: -8%; left: 50%; transform: translateX(-50%);
+    width: 820px; height: 520px; pointer-events: none;
+    background: radial-gradient(50% 50% at 50% 40%, var(--accent-glow), rgba(22,201,100,0.04) 45%, transparent 70%);
+    filter: blur(8px);
+    opacity: 0.85;
+  }
+  /* Faint stadium-light beams (SVG) */
+  .hero__beams { position: absolute; inset: 0; z-index: 0; opacity: 0.5; pointer-events: none; }
+  /* Hairline grid floor */
+  .hero__grid {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 280px; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(520px) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.6), transparent 70%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.6), transparent 70%);
+  }
+
+  .hero__inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--s-11); align-items: center;
+  }
+  .hero__copy { max-width: 620px; }
+  .hero h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: -0.035em;
+    margin-top: var(--s-6);
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); position: relative; white-space: nowrap; }
+  .hero__sub {
+    color: var(--muted);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+    margin-top: var(--s-6);
+    max-width: 540px;
+  }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-7); }
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    border: 1px solid var(--line-2); border-radius: var(--r-pill);
+    padding: 8px 14px; background: rgba(255,255,255,0.02);
+    font-size: var(--fs-xs); font-weight: 500; color: var(--text);
+  }
+  .chip .stars { color: var(--accent); letter-spacing: 1px; }
+  .chip .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
+  .chip__muted { color: var(--muted); }
+  .hero__cta { display: flex; gap: var(--s-3); margin-top: var(--s-8); flex-wrap: wrap; }
+
+  /* Booking card (conversion anchor) */
+  .booking {
+    position: relative; z-index: 1;
+    background: linear-gradient(180deg, var(--panel) 0%, #131519 100%);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    padding: var(--s-7);
+    box-shadow: var(--shadow-lg);
+  }
+  .booking::before {
+    content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); padding: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 40%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  .booking__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-2); }
+  .booking__title { font-size: var(--fs-lg); font-weight: 600; }
+  .booking__price { font-size: var(--fs-sm); color: var(--muted); }
+  .booking__price b { color: var(--text); font-weight: 700; font-size: var(--fs-md); font-family: var(--font-display); }
+  .booking__note { font-size: var(--fs-xs); color: var(--faint); margin-bottom: var(--s-6); }
+  .field { margin-bottom: var(--s-4); }
+  .field > label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); margin-bottom: var(--s-2); letter-spacing: 0.01em; }
+  .control {
+    width: 100%;
+    background: var(--bg-2);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+    color: var(--text);
+    transition: border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+    font-size: var(--fs-sm);
+  }
+  .control::placeholder { color: var(--faint); }
+  .control:hover { border-color: var(--line-strong); }
+  .control:focus { outline: none; border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); background: #14171c; }
+  select.control { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA1AC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; cursor: pointer; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .booking__reassure { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s-4); justify-content: center; }
+  .booking__reassure svg { width: 14px; height: 14px; stroke: var(--accent); }
+
+  /* ============================================================
+     TRUST STRIP
+     ============================================================ */
+  .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .trust__row { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .trust__item {
+    display: flex; align-items: flex-start; gap: var(--s-3);
+    padding: var(--s-7) var(--s-6);
+    border-right: 1px solid var(--line);
+  }
+  .trust__item:last-child { border-right: none; }
+  .trust__ic { flex: 0 0 auto; width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--accent-soft); border: 1px solid var(--accent-line); display: grid; place-items: center; }
+  .trust__ic svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; }
+  .trust__t { font-size: var(--fs-sm); font-weight: 600; color: var(--text); line-height: 1.3; }
+  .trust__d { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+  /* ============================================================
+     SECTION SHELL
+     ============================================================ */
+  section { position: relative; }
+  .section { padding: var(--s-13) 0; }
+  .section--tight { padding: var(--s-12) 0; }
+  .section__head { max-width: 640px; margin-bottom: var(--s-9); }
+  .section__head--center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section__title { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.03em; margin-top: var(--s-4); }
+  .section__sub { color: var(--muted); font-size: var(--fs-md); margin-top: var(--s-4); }
+
+  /* ============================================================
+     STADIUM EXPLORER
+     ============================================================ */
+  .explorer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-9); align-items: start; }
+
+  .explorer__controls { display: flex; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .explorer__controls .field { flex: 1; margin-bottom: 0; }
+
+  /* Map panel */
+  .map {
+    position: relative;
+    background: radial-gradient(120% 120% at 30% 0%, #15181d, #101216);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    padding: var(--s-6);
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 1 / 1;
+  }
+  .map__label { position: absolute; top: var(--s-5); left: var(--s-6); font-size: var(--fs-kicker); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+  .map__svg { width: 100%; height: 100%; }
+  .map__region { fill: rgba(255,255,255,0.025); stroke: var(--line-2); stroke-width: 1.5; }
+  .map__river { fill: rgba(22,201,100,0.04); stroke: var(--accent-line); stroke-width: 1; stroke-dasharray: 3 4; }
+
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; align-items: center; gap: 7px;
+    padding: 5px 10px 5px 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
+    transition: transform .3s var(--ease-spring), border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+    white-space: nowrap; z-index: 2;
+  }
+  .pin__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; transition: background .25s, box-shadow .25s; }
+  .pin:hover { color: var(--text); border-color: var(--line-strong); transform: translate(-50%, -50%) scale(1.05); z-index: 4; background: var(--panel); }
+  .pin:hover .pin__dot { background: var(--muted); }
+  .pin--active { color: var(--text); border-color: var(--accent-line); background: rgba(22,201,100,0.10); box-shadow: var(--shadow-accent); z-index: 5; }
+  .pin--active .pin__dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+  /* Featured card */
+  .stadium-card {
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  /* Graphic placeholder — stadium "photo" */
+  .stadium-card__media {
+    position: relative; height: 200px;
+    background:
+      linear-gradient(180deg, rgba(14,15,18,0) 30%, rgba(14,15,18,0.85) 100%),
+      linear-gradient(135deg, #16321f 0%, #0f1a13 60%, #101216 100%);
+    overflow: hidden;
+  }
+  .stadium-card__media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stadium-card__badge {
+    position: absolute; top: var(--s-4); left: var(--s-4); z-index: 2;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-hi); background: rgba(8,30,17,0.7); border: 1px solid var(--accent-line);
+    padding: 5px 10px; border-radius: var(--r-pill);
+    backdrop-filter: blur(4px);
+  }
+  .stadium-card__name {
+    position: absolute; left: var(--s-6); bottom: var(--s-5); z-index: 2;
+  }
+  .stadium-card__name h3 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.02em; }
+  .stadium-card__loc { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+  .stadium-card__loc .nick { color: var(--accent-hi); }
+
+  .stadium-card__body { padding: var(--s-6); }
+  .stadium-card__blurb { color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-body); }
+
+  .tour-mini {
+    display: flex; align-items: center; gap: var(--s-4);
+    margin-top: var(--s-6); padding: var(--s-4);
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md);
+  }
+  .tour-mini__ic { flex: 0 0 auto; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--accent-soft); border: 1px solid var(--accent-line); display: grid; place-items: center; }
+  .tour-mini__ic svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; }
+  .tour-mini__txt { flex: 1; min-width: 0; }
+  .tour-mini__name { font-size: var(--fs-sm); font-weight: 600; }
+  .tour-mini__desc { font-size: var(--fs-xs); color: var(--muted); margin-top: 1px; }
+  .tour-mini__meta { display: flex; gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .tour-mini__metaitem { font-size: var(--fs-xs); color: var(--muted); }
+  .tour-mini__metaitem b { display: block; color: var(--text); font-size: var(--fs-sm); font-weight: 600; font-family: var(--font-display); margin-top: 2px; }
+  .stadium-card__cta { margin-top: var(--s-6); }
+
+  /* ============================================================
+     TOURS GRID
+     ============================================================ */
+  .tours-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+  .tour {
+    position: relative;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: var(--s-6);
+    transition: transform .4s var(--ease), border-color .3s var(--ease), background .3s var(--ease), box-shadow .4s var(--ease);
+    display: flex; flex-direction: column; min-height: 184px;
+  }
+  .tour:hover { transform: translateY(-4px); border-color: var(--line-strong); background: var(--panel-2); box-shadow: var(--shadow-md); }
+  .tour__no { font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 600; color: var(--faint); letter-spacing: 0.04em; }
+  .tour__name { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.02em; margin-top: var(--s-6); line-height: 1.25; }
+  .tour__tag { margin-top: auto; padding-top: var(--s-5); }
+  .tour__region {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .tour__region .flag { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+  .tour__arrow { position: absolute; top: var(--s-6); right: var(--s-6); width: 18px; height: 18px; color: var(--faint); transition: transform .3s var(--ease), color .3s var(--ease); }
+  .tour:hover .tour__arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  /* ============================================================
+     INCLUDED + WHY ARGENTINA (editorial band)
+     ============================================================ */
+  .band { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--s-11); align-items: center; }
+  .why__copy h2 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.03em; margin-top: var(--s-4); }
+  .why__copy p { color: var(--muted); font-size: var(--fs-md); margin-top: var(--s-5); }
+  .why__included { margin-top: var(--s-7); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .inc { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-sm); color: var(--text); }
+  .inc svg { width: 16px; height: 16px; stroke: var(--accent); flex: 0 0 auto; }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-md);
+    padding: var(--s-7); box-shadow: var(--shadow-sm);
+  }
+  .stat:first-child { grid-column: 1 / -1; }
+  .stat__big { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--text); }
+  .stat--accent .stat__big { color: var(--accent); }
+  .stat__label { font-size: var(--fs-sm); font-weight: 600; color: var(--text); margin-top: var(--s-4); }
+  .stat__years { display: flex; gap: var(--s-2); margin-top: var(--s-3); flex-wrap: wrap; }
+  .yr { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 3px 11px; font-family: var(--font-display); }
+  .stat__desc { font-size: var(--fs-xs); color: var(--muted); margin-top: var(--s-4); line-height: 1.5; }
+  .stat__walk { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-4); font-size: var(--fs-xs); font-weight: 600; color: var(--accent-hi); }
+  .stat__walk svg { width: 13px; height: 13px; stroke: var(--accent); }
+
+  /* ============================================================
+     REVIEWS
+     ============================================================ */
+  .reviews { text-align: center; }
+  .reviews__shell { max-width: 820px; margin: 0 auto; }
+  .reviews__stars { color: var(--accent); font-size: var(--fs-lg); letter-spacing: 4px; margin-top: var(--s-7); }
+  .quotemark { font-family: var(--font-display); font-size: 80px; line-height: 0.5; color: var(--line-strong); height: 38px; margin-top: var(--s-6); }
+  .review {
+    display: none;
+  }
+  .review[data-active="true"] { display: block; }
+  .review__text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-xl);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-top: var(--s-5);
+  }
+  .review__author { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--s-6); }
+  .review__author b { color: var(--text); font-weight: 600; }
+  .reviews__ctrl { display: flex; align-items: center; justify-content: center; gap: var(--s-6); margin-top: var(--s-9); }
+  .rev-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,0.02);
+    display: grid; place-items: center;
+    transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+  }
+  .rev-btn svg { width: 18px; height: 18px; stroke: var(--text); }
+  .rev-btn:hover { border-color: var(--accent-line); background: var(--accent-soft); transform: scale(1.06); }
+  .rev-btn:active { transform: scale(0.96); }
+  .rev-counter { font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); letter-spacing: 0.08em; min-width: 78px; }
+  .rev-counter b { color: var(--text); }
+
+  /* ============================================================
+     CLOSING CTA
+     ============================================================ */
+  .closing { position: relative; overflow: hidden; }
+  .closing__panel {
+    position: relative;
+    background: linear-gradient(135deg, #14271b 0%, #101216 55%);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-xl);
+    padding: var(--s-12) var(--s-9);
+    text-align: center;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .closing__panel::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 90% at 50% -20%, var(--accent-glow), transparent 60%);
+  }
+  .closing__inner { position: relative; z-index: 1; }
+  .closing h2 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.03em; max-width: 560px; margin: var(--s-4) auto 0; }
+  .closing p { color: var(--muted); font-size: var(--fs-md); margin-top: var(--s-4); }
+  .closing__cta { margin-top: var(--s-8); display: flex; gap: var(--s-3); justify-content: center; flex-wrap: wrap; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer { border-top: 1px solid var(--line); padding: var(--s-11) 0 var(--s-8); }
+  .footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: var(--s-8); }
+  .footer__brandcol { max-width: 300px; }
+  .footer__tag { color: var(--muted); font-size: var(--fs-sm); margin-top: var(--s-5); line-height: var(--lh-body); }
+  .footer__social { display: flex; gap: var(--s-3); margin-top: var(--s-6); }
+  .footer__social a { width: 38px; height: 38px; border: 1px solid var(--line-2); border-radius: var(--r-sm); display: grid; place-items: center; transition: border-color .25s, background .25s, color .25s; color: var(--muted); }
+  .footer__social a:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-hi); }
+  .footer__social svg { width: 18px; height: 18px; }
+  .footer__col h4 { font-family: var(--font-text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-bottom: var(--s-5); }
+  .footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+  .footer__col a { font-size: var(--fs-sm); color: var(--muted); transition: color .2s; }
+  .footer__col a:hover { color: var(--text); }
+  .footer__contact a { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .footer__contact svg { width: 15px; height: 15px; stroke: var(--faint); flex: 0 0 auto; }
+  .footer__bottom { display: flex; align-items: center; justify-content: space-between; margin-top: var(--s-10); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .footer__copy { font-size: var(--fs-xs); color: var(--faint); }
+  .footer__legal { display: flex; gap: var(--s-6); }
+  .footer__legal a { font-size: var(--fs-xs); color: var(--faint); transition: color .2s; }
+  .footer__legal a:hover { color: var(--muted); }
+
+  /* ============================================================
+     MOBILE NAV PANEL
+     ============================================================ */
+  .mnav { display: none; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .hero__inner { grid-template-columns: 1fr; gap: var(--s-9); }
+    .booking { max-width: 460px; }
+    .why { grid-template-columns: 1fr; gap: var(--s-9); }
+    .tours-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer__top { grid-template-columns: 1fr 1fr; gap: var(--s-8) var(--s-7); }
+    .footer__brandcol { grid-column: 1 / -1; max-width: none; }
+  }
+
+  @media (max-width: 880px) {
+    .explorer { grid-template-columns: 1fr; gap: var(--s-7); }
+  }
+
+  @media (max-width: 720px) {
+    :root { --fs-4xl: 3rem; --fs-3xl: 2.75rem; --fs-2xl: 2rem; }
+    .wrap { padding: 0 var(--s-5); }
+    .section, .section--tight { padding: var(--s-11) 0; }
+
+    /* Mobile nav */
+    .nav__links, .nav__right .langswitch, .nav__right .btn { display: none; }
+    .nav__toggle { display: grid; }
+    .mnav {
+      display: block;
+      max-height: 0; overflow: hidden;
+      border-bottom: 1px solid transparent;
+      transition: max-height .45s var(--ease), border-color .3s;
+      background: var(--bg-2);
+    }
+    .mnav[data-open="true"] { max-height: 420px; border-bottom-color: var(--line); }
+    .mnav__inner { padding: var(--s-5) var(--s-5) var(--s-7); display: flex; flex-direction: column; gap: var(--s-2); }
+    .mnav a.nav__link { display: block; padding: 12px 14px; font-size: var(--fs-md); color: var(--text); border-radius: var(--r-sm); }
+    .mnav a.nav__link:hover { background: rgba(255,255,255,0.04); }
+    .mnav__divider { height: 1px; background: var(--line); margin: var(--s-3) 0; }
+    .mnav__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-2); }
+    .mnav__foot .btn { flex: 1; }
+
+    .hero { padding-top: var(--s-9); padding-bottom: var(--s-9); }
+    .hero__cta .btn { flex: 1; }
+    .hero__glow { width: 480px; height: 360px; }
+
+    .trust__row { grid-template-columns: 1fr; }
+    .trust__item { border-right: none; border-bottom: 1px solid var(--line); padding: var(--s-5) 0; }
+    .trust__item:last-child { border-bottom: none; }
+    .trust .wrap { padding-top: 0; padding-bottom: 0; }
+
+    /* Stadium explorer mobile order: controls -> map -> card */
+    .explorer { display: flex; flex-direction: column; }
+    .explorer__controls { order: 1; }
+    .map { order: 2; aspect-ratio: 4 / 5; }
+    .stadium-card { order: 3; }
+
+    .tours-grid { grid-template-columns: 1fr; }
+    .why__included { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat:first-child { grid-column: auto; }
+
+    .review__text { font-size: var(--fs-lg); }
+    .reviews__ctrl { gap: var(--s-5); }
+
+    .closing__panel { padding: var(--s-9) var(--s-6); }
+
+    .footer__top { grid-template-columns: 1fr; gap: var(--s-8); }
+    .footer__bottom { flex-direction: column; gap: var(--s-5); align-items: flex-start; }
+  }
+
+  @media (max-width: 420px) {
+    .hero h1 em { white-space: normal; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================ NAV ============================================================ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Gira Futbolera — home">
+        <span class="brand__glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 17V10l9-5 9 5v7" stroke="#16C964" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M3 13h18M7.5 7.7v9.3M16.5 7.7v9.3M12 5.2V17" stroke="#16C964" stroke-width="1.2" opacity="0.7"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">GIRA FUTBOLERA</span>
+          <span class="brand__sub">Stadium Tours · Bs As</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#stadiums">Stadiums</a>
+        <a class="nav__link" href="#tours">Tours</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav__right">
+        <div class="langswitch" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true">EN</button>
+          <button type="button" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn--primary btn--sm" href="#book">Book</a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div class="mnav" id="mnav" data-open="false">
+      <div class="mnav__inner">
+        <a class="nav__link" href="#stadiums">Stadiums</a>
+        <a class="nav__link" href="#tours">Tours</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <div class="mnav__divider"></div>
+        <div class="mnav__foot">
+          <div class="langswitch" role="group" aria-label="Language">
+            <button type="button" aria-pressed="true">EN</button>
+            <button type="button" aria-pressed="false">ES</button>
+          </div>
+          <a class="btn btn--primary" href="#book">Book a tour</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================================ HERO ============================================================ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__beams" aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(22,201,100,0.10)"/>
+            <stop offset="100%" stop-color="rgba(22,201,100,0)"/>
+          </linearGradient>
+        </defs>
+        <polygon points="300,0 360,0 220,700 100,700" fill="url(#beam)"/>
+        <polygon points="1120,0 1180,0 1340,700 1220,700" fill="url(#beam)"/>
+      </svg>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <!-- prod: real stadium photo / ambient matchday loop here (CSS-simulated; never ship 88MB autoplay video) -->
+
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <span class="kicker">Buenos Aires · Montevideo</span>
+          <h1>A tour dedicated to the best <em>football.</em></h1>
+          <p class="hero__sub">Visit legendary stadiums in Buenos Aires &amp; Montevideo, learn their history, and live an unforgettable matchday — with bilingual guides who know every corner.</p>
+
+          <div class="hero__chips">
+            <span class="chip"><span class="stars">★</span> 4.9 <span class="dot" aria-hidden="true"></span> <span class="chip__muted">30+ reviews</span></span>
+            <span class="chip">From <b style="font-weight:700">US$60</b> <span class="dot" aria-hidden="true"></span> <span class="chip__muted">4 hours</span></span>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#book">Book a tour</a>
+            <a class="btn btn--ghost btn--lg" href="https://wa.me/5491156009576" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.25.7-1.44 1.33-1.98 1.38-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.25.6.84 2.06.91 2.21.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.73 1.21 1.57 1.96 1.08.96 1.99 1.26 2.27 1.4.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.64.77 1.92.91.29.14.48.21.55.34.07.12.07.72-.18 1.42Z"/></svg>
+              Message us on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Booking card — conversion anchor -->
+        <aside class="booking" id="book" aria-label="Request to book">
+          <div class="booking__head">
+            <h2 class="booking__title">Request to book</h2>
+            <span class="booking__price">from <b>US$60</b></span>
+          </div>
+          <p class="booking__note">No payment now — we'll confirm availability within 24h.</p>
+
+          <form onsubmit="return false">
+            <div class="field">
+              <label for="f-tour">Tour</label>
+              <select class="control" id="f-tour">
+                <option>Match Day Experience</option>
+                <option>Stadium Tour Buenos Aires</option>
+                <option>Museum Tour</option>
+                <option>San Lorenzo Immersive Tour</option>
+                <option>San Telmo &amp; Isla Maciel Tour</option>
+                <option>Stadium Tour Sur</option>
+                <option>Montevideo Stadium Tour (Uruguay)</option>
+                <option>Peñarol Immersive Tour (Uruguay)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-date">Date</label>
+                <input class="control" id="f-date" type="date" />
+              </div>
+              <div class="field">
+                <label for="f-group">Group size</label>
+                <select class="control" id="f-group">
+                  <option>1 traveler</option>
+                  <option>2 travelers</option>
+                  <option>3–4 travelers</option>
+                  <option>5–8 travelers</option>
+                  <option>9+ travelers</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input class="control" id="f-email" type="email" placeholder="you@example.com" />
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">Book a tour</button>
+            <p class="booking__reassure">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              80% refund up to 24h before · rain = full refund
+            </p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ TRUST STRIP ============================================================ -->
+    <section class="trust" aria-label="What's included and policies">
+      <div class="wrap">
+        <div class="trust__row">
+          <div class="trust__item">
+            <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span><span class="trust__t">~4 hours</span><span class="trust__d">Live-match experience min. 3h</span></span>
+          </div>
+          <div class="trust__item">
+            <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l8-7 8 7M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg></span>
+            <span><span class="trust__t">80% refund · 24h</span><span class="trust__d">Cancel up to 24h before</span></span>
+          </div>
+          <div class="trust__item">
+            <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a6 6 0 0 1 11-3.3M20 10a6 6 0 0 1-11 3.3"/><path d="M16 5l1.5 2L20 7M8 19l-1.5-2L4 17"/></svg></span>
+            <span><span class="trust__t">Rain = full refund</span><span class="trust__d">Weather guarantee</span></span>
+          </div>
+          <div class="trust__item">
+            <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span>
+            <span><span class="trust__t">3 languages</span><span class="trust__d">English · Spanish · Portuguese</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ STADIUM EXPLORER ============================================================ -->
+    <section class="section" id="stadiums">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">Stadium explorer</span>
+          <h2 class="section__title">Explore the stadiums</h2>
+          <p class="section__sub">Pick a zone to discover the clubs and their stories.</p>
+        </div>
+
+        <div class="explorer">
+          <!-- Controls + Map (left) -->
+          <div>
+            <div class="explorer__controls">
+              <div class="field">
+                <label for="region">Region</label>
+                <select class="control" id="region">
+                  <option>Argentina</option>
+                  <option>Uruguay (Montevideo)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="zone">Zone</label>
+                <select class="control" id="zone">
+                  <option>CABA</option>
+                  <option>Greater Buenos Aires</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="map" role="group" aria-label="Map of CABA clubs">
+              <span class="map__label">CABA · Buenos Aires</span>
+              <svg class="map__svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                <path class="map__region" d="M70 60 L300 50 L340 140 L320 300 L250 360 L120 350 L60 250 L80 140 Z" />
+                <path class="map__river" d="M300 50 L340 140 L320 300 L250 360 L255 250 L290 150 Z" />
+              </svg>
+
+              <!-- Named map pins — real buttons with descriptive labels -->
+              <button class="pin pin--active" type="button" style="left:43%; top:52%;" aria-label="Huracán stadium — currently featured" aria-pressed="true">
+                <span class="pin__dot" aria-hidden="true"></span>Huracán
+              </button>
+              <button class="pin" type="button" style="left:30%; top:36%;" aria-label="San Lorenzo stadium"><span class="pin__dot" aria-hidden="true"></span>San Lorenzo</button>
+              <button class="pin" type="button" style="left:60%; top:30%;" aria-label="Argentinos Juniors stadium"><span class="pin__dot" aria-hidden="true"></span>Argentinos Jrs.</button>
+              <button class="pin" type="button" style="left:24%; top:64%;" aria-label="Ferro Carril Oeste stadium"><span class="pin__dot" aria-hidden="true"></span>Ferro</button>
+              <button class="pin" type="button" style="left:64%; top:62%;" aria-label="Platense stadium"><span class="pin__dot" aria-hidden="true"></span>Platense</button>
+              <button class="pin" type="button" style="left:46%; top:78%;" aria-label="Atlanta stadium"><span class="pin__dot" aria-hidden="true"></span>Atlanta</button>
+              <button class="pin" type="button" style="left:74%; top:46%;" aria-label="Excursionistas stadium"><span class="pin__dot" aria-hidden="true"></span>Excursionistas</button>
+            </div>
+          </div>
+
+          <!-- Featured card (right) -->
+          <article class="stadium-card" aria-label="Featured stadium: Huracán">
+            <div class="stadium-card__media">
+              <!-- prod: real stadium photo here -->
+              <svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="standg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1c4a2c"/><stop offset="100%" stop-color="#0c1a11"/>
+                  </linearGradient>
+                </defs>
+                <!-- pitch -->
+                <ellipse cx="300" cy="245" rx="320" ry="120" fill="#13301d"/>
+                <ellipse cx="300" cy="245" rx="320" ry="120" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+                <line x1="300" y1="135" x2="300" y2="360" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+                <circle cx="300" cy="245" r="40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+                <!-- stands (terraces) -->
+                <path d="M0 0 H600 V70 Q300 20 0 70 Z" fill="url(#standg)"/>
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                  <path d="M0 24 Q300 -6 600 24"/><path d="M0 40 Q300 12 600 40"/><path d="M0 56 Q300 30 600 56"/>
+                </g>
+                <!-- floodlights -->
+                <g fill="rgba(22,201,100,0.5)"><rect x="70" y="0" width="3" height="34"/><rect x="520" y="0" width="3" height="34"/></g>
+              </svg>
+              <span class="stadium-card__badge">Featured</span>
+              <div class="stadium-card__name">
+                <h3>Huracán</h3>
+                <p class="stadium-card__loc">Estadio Tomás Adolfo Ducó <span class="dot" aria-hidden="true" style="width:3px;height:3px;border-radius:50%;background:var(--faint);display:inline-block"></span> <span class="nick">"The Palace"</span></p>
+              </div>
+            </div>
+            <div class="stadium-card__body">
+              <p class="stadium-card__blurb">An imposing stadium and the home of Club Atlético Huracán — one of Buenos Aires' most atmospheric grounds.</p>
+
+              <div class="tour-mini">
+                <span class="tour-mini__ic" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><circle cx="12" cy="9" r="1.4"/></svg></span>
+                <span class="tour-mini__txt">
+                  <span class="tour-mini__name">Match Day Experience</span>
+                  <span class="tour-mini__desc">Watch a live match from the stands.</span>
+                </span>
+              </div>
+
+              <div class="tour-mini__meta">
+                <span class="tour-mini__metaitem">Estimated time <b>4 hours</b></span>
+                <span class="tour-mini__metaitem">Price <b>from US$60</b></span>
+              </div>
+
+              <div class="stadium-card__cta">
+                <a class="btn btn--primary btn--block" href="#book">Check available dates</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TOURS ============================================================ -->
+    <section class="band">
+      <div class="wrap section--tight" id="tours">
+        <div class="section__head">
+          <span class="kicker">Tours offered</span>
+          <h2 class="section__title">Choose how you experience it</h2>
+          <p class="section__sub">From a live matchday to immersive club and neighborhood tours, across Buenos Aires and Montevideo.</p>
+        </div>
+
+        <div class="tours-grid">
+          <a class="tour" href="#book">
+            <span class="tour__no">01</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Match Day Experience</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">02</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Stadium Tour Buenos Aires</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">03</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Museum Tour</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">04</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">San Lorenzo Immersive Tour</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">05</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">San Telmo &amp; Isla Maciel Tour</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">06</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Stadium Tour Sur</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Buenos Aires</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">07</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Montevideo Stadium Tour</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Uruguay</span></span>
+          </a>
+          <a class="tour" href="#book">
+            <span class="tour__no">08</span>
+            <svg class="tour__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="tour__name">Peñarol Immersive Tour</span>
+            <span class="tour__tag"><span class="tour__region"><span class="flag" aria-hidden="true"></span>Uruguay</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ WHY ARGENTINA + INCLUDED ============================================================ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="why">
+          <div class="why__copy">
+            <span class="kicker">Why Argentina</span>
+            <h2>You're not visiting monuments. You're walking through them.</h2>
+            <p>Every tour rides the living history of the game — the grounds, the terraces and the cathedrals where world champions were made. Here's what you'll walk through.</p>
+
+            <div class="why__included">
+              <span class="inc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Private vehicle transfer</span>
+              <span class="inc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Entry to hand-picked stadiums</span>
+              <span class="inc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Expert bilingual guide</span>
+              <span class="inc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Snacks along the way</span>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat stat--accent">
+              <div class="stat__big">3×</div>
+              <div class="stat__label">World Champions</div>
+              <div class="stat__years">
+                <span class="yr">1978</span><span class="yr">1986</span><span class="yr">2022</span>
+              </div>
+              <p class="stat__desc">Three stars on the shirt — and you'll stand in the grounds that shaped each generation that earned them.</p>
+            </div>
+            <div class="stat">
+              <div class="stat__big">2</div>
+              <div class="stat__label">Messi &amp; Maradona</div>
+              <span class="stat__walk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Where the greats began</span>
+            </div>
+            <div class="stat">
+              <div class="stat__big">3</div>
+              <div class="stat__label">World-champion clubs</div>
+              <span class="stat__walk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Only Buenos Aires has them</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ REVIEWS ============================================================ -->
+    <section class="band">
+      <div class="wrap section--tight reviews">
+        <div class="reviews__shell">
+          <span class="kicker kicker--center" style="margin:0 auto;">Reviews</span>
+          <div class="reviews__stars" aria-hidden="true">★★★★★</div>
+          <div class="quotemark" aria-hidden="true">&ldquo;</div>
+
+          <div id="reviews-track" aria-live="polite">
+            <blockquote class="review" data-active="true">
+              <p class="review__text">"Gira Futbolera and their guides are simply the best. The San Lorenzo stadium was the perfect place to enjoy the atmosphere of Argentinian football. A must if you're in Buenos Aires."</p>
+              <p class="review__author"><b>A visitor</b> · ★★★★★</p>
+            </blockquote>
+            <blockquote class="review" data-active="false">
+              <p class="review__text">"This was my first experience of Argentine football. Picked up by Debra, taken to the ground with a fantastic explanation of the history of Buenos Aires — the ground of the current champions. Raw, but the fans were so friendly. A great start."</p>
+              <p class="review__author"><b>A visitor</b> · ★★★★★</p>
+            </blockquote>
+          </div>
+
+          <div class="reviews__ctrl">
+            <button class="rev-btn" type="button" aria-label="Previous review" onclick="moveReview(-1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <span class="rev-counter" aria-hidden="true"><b id="rev-current">01</b> / 30</span>
+            <button class="rev-btn" type="button" aria-label="Next review" onclick="moveReview(1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CLOSING CTA ============================================================ -->
+    <section class="section closing" id="faq">
+      <div class="wrap">
+        <div class="closing__panel">
+          <div class="closing__inner">
+            <span class="kicker kicker--center" style="margin:0 auto;">Plan your matchday</span>
+            <h2>Ready to live Argentine football? Let's plan your matchday.</h2>
+            <p>Tell us your dates — we'll confirm availability within 24 hours. No payment today.</p>
+            <div class="closing__cta">
+              <a class="btn btn--primary btn--lg" href="#book">Book a tour</a>
+              <a class="btn btn--ghost btn--lg" href="https://wa.me/5491156009576" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.25.7-1.44 1.33-1.98 1.38-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.25.6.84 2.06.91 2.21.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.73 1.21 1.57 1.96 1.08.96 1.99 1.26 2.27 1.4.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.64.77 1.92.91.29.14.48.21.55.34.07.12.07.72-.18 1.42Z"/></svg>
+                Message us on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ FOOTER ============================================================ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brandcol">
+          <a class="brand" href="#top" aria-label="Gira Futbolera — home">
+            <span class="brand__glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 17V10l9-5 9 5v7" stroke="#16C964" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M3 13h18M7.5 7.7v9.3M16.5 7.7v9.3M12 5.2V17" stroke="#16C964" stroke-width="1.2" opacity="0.7"/>
+              </svg>
+            </span>
+            <span>
+              <span class="brand__name">GIRA FUTBOLERA</span>
+              <span class="brand__sub">Stadium Tours · Bs As</span>
+            </span>
+          </a>
+          <p class="footer__tag">Stadium tours and matchday experiences in Buenos Aires &amp; Montevideo, led by bilingual guides who know every corner.</p>
+          <div class="footer__social">
+            <a href="https://instagram.com/girafutbolera" target="_blank" rel="noopener" aria-label="Gira Futbolera on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://wa.me/5491156009576" target="_blank" rel="noopener" aria-label="Gira Futbolera on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.004c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.25.7-1.44 1.33-1.98 1.38-.53.05-1.02.24-3.44-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.25.6.84 2.06.91 2.21.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.73 1.21 1.57 1.96 1.08.96 1.99 1.26 2.27 1.4.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.64.77 1.92.91.29.14.48.21.55.34.07.12.07.72-.18 1.42Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer__col" aria-label="Tours by region">
+          <h4>Tours</h4>
+          <ul>
+            <li><a href="#tours">Buenos Aires</a></li>
+            <li><a href="#tours">Greater Buenos Aires</a></li>
+            <li><a href="#tours">Montevideo, Uruguay</a></li>
+            <li><a href="#tours">All tours</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Company">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#book">Contact</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col footer__contact">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="https://wa.me/5491156009576" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+54 9 11 5600-9576</a></li>
+            <li><a href="mailto:girafutbolera@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>girafutbolera@gmail.com</a></li>
+            <li><a href="https://instagram.com/girafutbolera" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@girafutbolera</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2025 Gira Futbolera. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#faq">Cancellation policy</a>
+          <a href="#faq">Terms</a>
+          <a href="#faq">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    function toggleNav(btn) {
+      var panel = document.getElementById('mnav');
+      var open = panel.getAttribute('data-open') === 'true';
+      panel.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    }
+    // Close mobile nav on link tap
+    document.querySelectorAll('#mnav a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('mnav').setAttribute('data-open', 'false');
+        document.querySelector('.nav__toggle').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Reviews prev/next  (counter format: 01 / 30)
+    var reviews = Array.prototype.slice.call(document.querySelectorAll('#reviews-track .review'));
+    var revIndex = 0;
+    function moveReview(dir) {
+      reviews[revIndex].setAttribute('data-active', 'false');
+      revIndex = (revIndex + dir + reviews.length) % reviews.length;
+      reviews[revIndex].setAttribute('data-active', 'true');
+      // Display index pads to 2 digits; spans the 30-review set conceptually
+      var shown = String(revIndex + 1).padStart(2, '0');
+      document.getElementById('rev-current').textContent = shown;
+    }
+
+    // Language switcher (visual only)
+    document.querySelectorAll('.langswitch').forEach(function (group) {
+      group.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+        });
+      });
+    });
+
+    // Stadium map pins — switch active featured pin
+    document.querySelectorAll('.pin').forEach(function (pin) {
+      pin.addEventListener('click', function () {
+        document.querySelectorAll('.pin').forEach(function (p) {
+          p.classList.remove('pin--active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        pin.classList.add('pin--active');
+        pin.setAttribute('aria-pressed', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
